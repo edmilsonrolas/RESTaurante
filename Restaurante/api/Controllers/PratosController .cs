@@ -23,11 +23,11 @@ namespace api.Controllers
         }
 
         // GET: api/pratos
-        [HttpGet, Authorize]
+        [HttpGet]
         public async Task<IActionResult> GetAll()
             => Ok(await _service.GetAllAsync());    // o mesmo q return Ok(await _service.GetAllAsync());
 
-        [HttpGet("{id}"), Authorize]
+        [HttpGet("{id}")]
         public async Task<IActionResult> GetById([FromRoute] int id)
         {
             var prato = await _service.GetByIdAsync(id);
@@ -35,10 +35,11 @@ namespace api.Controllers
         }
 
         // POST: api/pratos
-        [HttpPost, Authorize]
+        [HttpPost]
         public async Task<IActionResult> Create(PratoCreateDto pratoCreateDto)
         {
             var prato = await _service.CreateAsync(pratoCreateDto);
+            
             return CreatedAtAction(nameof(GetById), new {id = prato.Id}, prato);
         }
 

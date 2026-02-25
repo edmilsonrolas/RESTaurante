@@ -1,0 +1,27 @@
+﻿@using BlazorApp.Models
+
+<div class="mb-3">
+    <label class="form-label">Nome</label>
+    <InputText class="form-control" @bind-Value="Prato.Nome" />
+</div>
+<div class="mb-3">
+    <label class="form-label">Descrição</label>
+    <InputTextArea class="form-control" @bind-Value="Prato.Descricao" />
+</div>
+<div class="mb-3">
+    <label class="form-label">Preço</label>
+    <InputNumber class="form-control" @bind-Value="Prato.Preco" />
+</div>
+<div class="mb-3">
+    <label class="form-label">Categoria</label>
+    <InputSelect @bind-Value="Prato.Categoria">
+        <option value="1">Entrada</option>
+        <option value="2">Prato Principal</option>
+        <option value="3">Bebida</option>
+        <option value="4">Sobremesa</option>
+    </InputSelect>
+</div>
+
+@code {
+    [Parameter] public PratoDto Prato {get; set;} = default!;
+}

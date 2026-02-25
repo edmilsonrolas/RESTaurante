@@ -45,7 +45,6 @@ namespace api.Data
                 .HasForeignKey(p => p.TrabalhadorId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            base.OnModelCreating(modelBuilder);
         }
 
     }

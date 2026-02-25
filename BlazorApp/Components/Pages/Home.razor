@@ -1,0 +1,19 @@
+﻿@page "/"
+@rendermode InteractiveServer
+
+<PageTitle>Home</PageTitle>
+
+<h1>Hello, World!</h1>
+
+Welcome to our restaurant app.
+
+<br>
+<br>
+
+<input @bind="text" @bind:event="oninput" />
+<button @onclick="() => text = string.Empty">Clear</button>
+<p>@text</p>
+
+@code {
+    string text = "";
+}

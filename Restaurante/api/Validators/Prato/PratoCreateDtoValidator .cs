@@ -17,7 +17,7 @@ namespace api.Validators.Prato
 
             RuleFor(p => p.Nome)
                 .NotEmpty().WithMessage("O nome do prato é obrigatório.")
-                .MaximumLength(10).WithMessage("100 caracteres no max");
+                .MaximumLength(100).WithMessage("100 caracteres no max");
         }
     }
 }

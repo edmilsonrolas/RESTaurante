@@ -1,0 +1,66 @@
+﻿@page "/pratos"
+@using BlazorApp.Models
+@using BlazorApp.Services
+@rendermode InteractiveServer
+@inject IPratoService PratoService
+@inject NavigationManager Nav
+
+<h3>Pratos</h3>
+
+@if (pratos is null)
+{
+    <p><em>A carregar...</em></p>
+}
+else if (!pratos.Any())
+{
+    <p>Sem pratos disponíveis.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Preço</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var prato in pratos)
+            {
+                <tr>
+                    <td>@prato.Nome</td>
+                    <td>@prato.Preco MZN</td>
+                    <td>
+                        <button @onclick="() => Editar(prato.Id)">Editar</button>
+                        <button @onclick="() => Apagar(prato.Id)">Apagar</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<NavLink href="/pratos/novo" class="btn btn-primary">
+    + Novo Prato
+</NavLink>
+
+@code {
+    List<PratoDto>? pratos;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Task.Delay(1000);
+
+        pratos = await PratoService.GetAllAsync();
+    }
+
+    void Editar(int id)
+        => Nav.NavigateTo($"/pratos/edit{id}");
+
+    async Task Apagar(int id)
+    {
+        await PratoService.DeleteAsync(id);
+        pratos = await PratoService.GetAllAsync();
+    }
+}

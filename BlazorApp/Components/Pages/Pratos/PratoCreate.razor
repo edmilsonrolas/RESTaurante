@@ -1,0 +1,43 @@
+﻿@page "/pratos/novo"
+@using BlazorApp.Components.Pratos
+@using BlazorApp.Models
+@using BlazorApp.Services
+@rendermode InteractiveServer
+@inject IPratoService PratoService
+@inject NavigationManager Nav
+
+<h3>Novo Prato</h3>
+
+<EditForm Model="prato" OnValidSubmit="CreatePrato" FormName="CreatePratoForm">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+    <PratoForm Prato="prato" />
+
+    <div class="m-3">
+        <button type="submit">
+            Guardar
+        </button>
+        
+        <button type="button" class="btn btn-secondary" ms-2 @onclick="Cancelar">
+            Cancelar
+        </button>
+    </div>
+</EditForm>
+
+
+@code {
+    private PratoDto prato = new();
+    private async Task CreatePrato()
+    {
+        Console.WriteLine(prato.Nome);
+        Console.WriteLine(prato.Preco);
+
+        await PratoService.CreateAsync(prato);
+        Nav.NavigateTo("/pratos");
+    }
+
+    private void Cancelar()
+    {
+        Nav.NavigateTo("/pratos");
+    }
+}
