@@ -1,0 +1,65 @@
+﻿@page "/pedidos/novo"
+@using BlazorApp.Models
+@using BlazorApp.Services
+@using BlazorApp.Services.Pedidos
+@rendermode InteractiveServer
+@inject IPedidoService PedidoService
+@inject IPratoService PratoService
+@inject NavigationManager Nav
+
+<h3>Novo Pedido</h3>
+
+@if (pratos is null)
+{
+    <p>A carregar ...</p>
+}
+else
+{
+    <EditForm Model="pedido" OnValidSubmit="CreatePedido" FormName="CreatePedidoForm">
+
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <PedidoForm Pedido="pedido" Pratos="pratos" />
+
+        <hr />
+
+        <div class="m-3">
+            <button class="btn btn-primary" type="submit">
+                Submeter
+            </button>
+
+            <button type="button" class="btn btn-secondary" ms-2 @onclick="Cancelar">
+                Cancelar
+            </button>
+        </div>
+    </EditForm>
+}
+@code {
+    PedidoCreateDto pedido = new();
+    List<PratoDto>? pratos;
+    
+    protected override async Task OnInitializedAsync()
+    {
+        await Task.Delay(500);
+        pratos = await PratoService.GetAllAsync();
+    }
+
+    async Task CreatePedido()
+    {
+        pedido.TrabalhadorId = 10;
+
+        if (pedido.Pratos.Any(p => p.Quantidade <= 0))
+            return;
+        if (!pedido.Pratos.Any())
+            return;
+
+        await PedidoService.CreateAsync(pedido);
+        Nav.NavigateTo("/pedidos");
+    }
+
+    private void Cancelar()
+    {
+        Nav.NavigateTo("/pedidos");
+    }
+}

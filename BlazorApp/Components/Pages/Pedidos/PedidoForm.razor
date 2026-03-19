@@ -1,0 +1,152 @@
+﻿@using BlazorApp.Models
+
+<div class="mb-3">
+    <label>Cliente</label>
+    <InputNumber class="form-control" @bind-Value="Pedido.ClienteId" min="1" max="6"/>
+</div>
+
+<hr/>
+
+<h5>Adicionar Prato</h5>
+
+<div class="row">
+    <div class="col">
+        <label>Prato</label>
+
+        <select class="form-select" @bind="pratoSelectedId">
+            <option value="0">-- escolher --</option>
+
+            @foreach (var p in Pratos)
+            {
+                <option value="@p.Id">@p.Nome (@p.Preco MZN)</option> 
+            }
+        </select>
+    </div>
+
+    <div class="col">
+        <label>Quantidade</label>
+        <InputNumber class="form-control" @bind-Value="quantidade" min="1"/>
+    </div>
+
+    <div class="col d-flex align-items-end">
+        <button type="button" class="btn btn-success" 
+                @onclick="AddItem"
+                disabled="@(quantidade <= 0 || pratoSelectedId <= 0)">
+            Adicionar
+        </button>
+    </div>
+</div>
+
+<hr/>
+
+<h5>Itens do Pedido</h5>
+@if (!Pedido.Pratos.Any())
+{
+    <p>Nenhum item adicionado.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Prato</th>
+                <th>Qtd</th>
+                <th>Preço</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Pedido.Pratos)
+            {
+                var prato = Pratos.FirstOrDefault(p => p.Id == item.PratoId);
+
+                <tr>
+                    <td>@prato?.Nome</td>
+                    <td>
+                        <InputNumber @bind-Value="item.Quantidade" class="form-control" min="1"/>
+                    </td>
+                    <td>@prato?.Preco</td>
+                    <td>@(prato is null ? 0 : prato.Preco * item.Quantidade)</td>
+
+                    <td>
+                        <button type="button" 
+                                class="btn btn-danger btn-sm" 
+                                @onclick="() => RemoveItem(item)">
+                            Remover
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+<h5>Total: @Total MZN</h5>
+}
+
+@code {
+    [Parameter]
+    public PedidoCreateDto Pedido { get; set; } = new();
+
+    [Parameter]
+    public List<PratoDto> Pratos {get;set;} = [];
+
+    int pratoSelectedId;
+    int quantidade = 1;
+
+    string? erro;
+
+    decimal Total => 
+        Pedido.Pratos.Sum(i =>
+        {
+            var prato = Pratos.FirstOrDefault(p => p.Id == i.PratoId);
+            return prato is null ? 0 : prato.Preco * i.Quantidade;
+        });
+
+    void AddItem()
+    {
+        Console.WriteLine($"Qtd: {quantidade}, PratoId: {pratoSelectedId}");
+
+        if (quantidade <= 0) 
+        {
+            Console.WriteLine("BLOQUEADO");
+            erro = "Quantidade deve ser maior que 0";
+            return;
+        }
+        if (pratoSelectedId <= 0)
+        {
+            Console.WriteLine("BLOQUEADO");
+            erro = "Selecione um prato";
+            return;
+        }
+        erro = null;
+        Console.WriteLine("PASSOU");
+
+        var prato = Pratos.FirstOrDefault(p => p.Id == pratoSelectedId);
+
+        if (prato is null) return;
+
+        Pedido.Pratos ??= new List<PratoQuantidadeDto>();
+
+        var itemExists = Pedido.Pratos.FirstOrDefault(i => i.PratoId == prato.Id);
+        if (itemExists is not null)
+            itemExists.Quantidade += quantidade;
+        else
+        {
+            Pedido.Pratos.Add(new PratoQuantidadeDto
+            {
+                PratoId = prato.Id,
+                Quantidade = quantidade
+            });
+        }
+
+        quantidade = 1;
+        pratoSelectedId = 0;
+    }
+
+    void RemoveItem(PratoQuantidadeDto item)
+    {
+        if (Pedido.Pratos is null || item is null) return;
+
+        Pedido.Pratos.Remove(item);
+    }
+}

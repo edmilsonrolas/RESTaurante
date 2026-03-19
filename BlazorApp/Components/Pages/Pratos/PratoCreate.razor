@@ -1,5 +1,4 @@
 ﻿@page "/pratos/novo"
-@using BlazorApp.Components.Pratos
 @using BlazorApp.Models
 @using BlazorApp.Services
 @rendermode InteractiveServer
@@ -9,12 +8,14 @@
 <h3>Novo Prato</h3>
 
 <EditForm Model="prato" OnValidSubmit="CreatePrato" FormName="CreatePratoForm">
+    
     <DataAnnotationsValidator />
     <ValidationSummary />
+
     <PratoForm Prato="prato" />
 
     <div class="m-3">
-        <button type="submit">
+        <button type="submit" class="btn btn-primary">
             Guardar
         </button>
         

@@ -1,0 +1,76 @@
+﻿@page "/pedidos/{id:int}"
+@using BlazorApp.Models.Pedidos
+@using BlazorApp.Services.Pedidos
+@rendermode InteractiveServer
+@inject IPedidoService PedidoService
+@inject NavigationManager Nav
+
+<h3>Detalhes do Pedido</h3>
+
+@if (pedido is null)
+{
+    <p><em>A carregar ...</em></p>
+}
+else
+{
+    <div class="card p-3">
+        <h5>Pedido nr: @pedido.PedidoId</h5>
+        <hr>
+        <h5>Cliente: @pedido.Cliente</h5>
+        <hr>
+        <p><strong>Data: </strong>@pedido.DataPedido.ToString("dd/MM/yyyy - HH:mm")</p>
+        <p><strong>Estado: </strong>@pedido.Estado</p>
+
+        <hr>
+
+        <h5>Itens</h5>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Prato</th>
+                    <th>Qtd</th>
+                    <th>Preço</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in pedido.Pratos)
+                {
+                    <tr>
+                        <td>@item.PratoNome</td>
+                        <td>@item.Quantidade</td>
+                        <td>@item.PrecoUnitario</td>
+                        <td>@item.Subtotal</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <hr>
+        <h4>Total: @pedido.ValorTotal</h4>
+
+        <br>
+
+        <button class="btn btn-secondary btn-sm" @onclick="() => BackToPedidos()">
+            Voltar
+        </button>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public int Id {get;set;}
+
+    PedidoReadDto? pedido;
+    protected override async Task OnParametersSetAsync()
+    {
+        @* await Task.Delay(1000); *@
+        pedido = await PedidoService.GetByIdAsync(Id);
+    }
+
+    void BackToPedidos()
+    {
+        Console.WriteLine("entrou");
+        Nav.NavigateTo("/pedidos");
+    }
+}

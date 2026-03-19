@@ -1,0 +1,64 @@
+﻿@page "/pedidos"
+@using BlazorApp.Models.Pedidos
+@using BlazorApp.Services.Pedidos
+@rendermode InteractiveServer
+@inject IPedidoService PedidoService
+@inject NavigationManager Nav
+
+<h3>Pedidos</h3>
+
+@if (pedidos is null)
+{
+    <p><em>A carregar...</em></p>
+}
+else if (!pedidos.Any())
+{
+    <p>Sem pedidos</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Cliente</th>
+                <th>Data</th>
+                <th>Estado</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var pedido in pedidos)
+            {
+                <tr class="clickable-row" @onclick="() => VerDetalhes(pedido.PedidoId)">
+                    <td>@pedido.Cliente</td>
+                    <td>@pedido.DataPedido.ToShortDateString()</td>
+                    <td>@pedido.Estado</td>
+                    <td>@pedido.ValorTotal</td>
+                    <td>
+                        <button class="btn btn-sm btn-info"
+                                @onclick="() => VerDetalhes(pedido.PedidoId)"
+                                @onclick:stopPropagation="true">
+                            Ver
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+
+@code {
+    List<PedidoReadDto>? pedidos;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Task.Delay(500);
+        pedidos = await PedidoService.GetAllAsync();
+    }
+
+    void VerDetalhes(int id)
+    {
+        Nav.NavigateTo($"/pedidos/{id}");
+    }
+}

@@ -1,5 +1,6 @@
 using BlazorApp.Components;
 using BlazorApp.Services;
+using BlazorApp.Services.Pedidos;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,7 +12,10 @@ builder.Services.AddHttpClient<IPratoService, PratoApiService>(client =>
 {
     client.BaseAddress = new Uri("http://localhost:5188/");
 });
-
+builder.Services.AddHttpClient<IPedidoService, PedidoApiService>(client =>
+{
+    client.BaseAddress = new Uri("http://localhost:5188/");
+});
 
 var app = builder.Build();
 

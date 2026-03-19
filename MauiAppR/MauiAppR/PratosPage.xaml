@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppR.PratosPage"
+             xmlns:viewmodel="clr-namespace:MauiAppR.ViewModel"
+             xmlns:dto="clr-namespace:MauiAppR.Dtos"
+             xmlns:conv="clr-namespace:MauiAppR.Converters"
+             xmlns:model="clr-namespace:MauiAppR.Models"
+             x:DataType="viewmodel:PratosViewModel"
+             Title="Pratos">
+
+    <Grid RowDefinitions="Auto,*">
+        <Button
+            Grid.Row="0"
+            BackgroundColor="Gray"
+            Text="Ver carrinho"
+            Command="{Binding GoToCarrinhoCommand}"/>
+
+        <CollectionView 
+            Grid.Row="1"
+            ItemsSource="{Binding Pratos}"
+            SelectionMode="None">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="model:PratoViewItem">
+                    <Border Padding="12"
+                            Margin="8"
+                            StrokeThickness="1">
+
+                        <Grid RowDefinitions="Auto,Auto,Auto"
+                              ColumnDefinitions="*,Auto">
+                            <Label
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                Text="{Binding Prato.Nome}"/>
+                            <Label
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                Text="{Binding Prato.Preco}"
+                                FontAttributes="Bold"
+                                HorizontalOptions="End"/>
+                            <Label
+                                Grid.Row="1"
+                                Grid.ColumnSpan="2"
+                                Text="{Binding Prato.Descricao}"
+                                FontSize="13"
+                                TextColor="Gray"/>
+
+                            <!-- BOTÃO ADICIONAR -->
+                            <Button
+                                Grid.Row="2"
+                                Grid.ColumnSpan="2"
+                                Text="Adicionar ao Carrinho"
+                                IsVisible="{Binding MostrarAdicionar}"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:PratosViewModel}}, Path=AddPratoToCarrinhoCommand}"
+                                CommandParameter="{Binding Prato}"/>
+                            
+                            <!-- Controlos do carrinho -->
+                            <HorizontalStackLayout
+                                Grid.Row="2"
+                                Grid.ColumnSpan="2"
+                                Spacing="10"
+                                Margin="0,10,0,0"
+                                IsVisible="{Binding MostrarControles}">
+                                <Button
+                                    Text="-"
+                                    BackgroundColor="Red"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:PratosViewModel}}, Path=RemovePratoFromCarrinhoCommand}"
+                                    CommandParameter="{Binding Prato}"/>
+                                <Label
+                                    Text="{Binding Quantidade}"
+                                    VerticalOptions="Center"
+                                    FontSize="16"/>
+                                <Button
+                                    Text="+"
+                                    BackgroundColor="Green"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:PratosViewModel}}, Path=AddPratoToCarrinhoCommand}"
+                                    CommandParameter="{Binding Prato}"/>
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+    
+</ContentPage>

@@ -7,8 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Components\Pages\Pratos\" />
-    <Folder Include="Services\" />
+    <Folder Include="Components\Pages\Pedidos\" />
+    <Folder Include="Enums\" />
   </ItemGroup>
 
 </Project>

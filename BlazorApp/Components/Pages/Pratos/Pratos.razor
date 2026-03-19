@@ -50,7 +50,7 @@ else
 
     protected override async Task OnInitializedAsync()
     {
-        await Task.Delay(1000);
+        await Task.Delay(500);
 
         pratos = await PratoService.GetAllAsync();
     }
