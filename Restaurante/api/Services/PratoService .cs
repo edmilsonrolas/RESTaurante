@@ -30,7 +30,7 @@ namespace api.Services
             return prato?.ToPratoReadDto();
         }
 
-        public async Task<PratoReadDto> CreateAsync(PratoCreateDto dto)
+        public async Task<PratoReadDto?> CreateAsync(PratoCreateDto dto)
         {
             var prato = dto.ToPratoFromCreateDto();
             await _repository.AddAsync(prato);

@@ -26,19 +26,22 @@ namespace api.Controllers
         }
 
         // GET: api/pedidos
-        [HttpGet, Authorize]
+        // [HttpGet, Authorize]
+        [HttpGet]
         public async Task<IActionResult> GetPedidos()
             => Ok(await _service.GetAllAsync());
 
         // GET: api/pedidos/{id}
-        [HttpGet("{id}"), Authorize]
+        [HttpGet("{id}")]
+        // [HttpGet("{id}"), Authorize]
         public async Task<IActionResult> GetById(int id)
         {
             var pedido = await _service.GetByIdAsync(id);
             return pedido == null ? NotFound() : Ok(pedido);
         }
 
-        [HttpPost, Authorize]
+        [HttpPost]
+        // [HttpPost, Authorize]
         public async Task<IActionResult> Create(PedidoCreateDto dto)
         {
             var pedido = await _service.CreateAsync(dto);
